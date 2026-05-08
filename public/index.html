@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KonceptLab Local</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <!-- Sidebar - kun navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <h1>KonceptLab</h1>
+        </div>
+        <button id="newChatBtn" class="new-chat-btn">+ Nyt projekt</button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <!-- PROJEKTER -->
+        <div id="projectSection" class="nav-section">
+          <div class="nav-header">
+            <span class="nav-title">PROJEKTER</span>
+            <div class="nav-actions">
+              <button id="newProjectBtn" class="nav-btn" title="Nyt projekt">+</button>
+              <button id="deleteProjectBtn" class="nav-btn danger" title="Slet projekt">🗑️</button>
+            </div>
+          </div>
+          <div id="projectList" class="project-list"></div>
+        </div>
+
+        <!-- KILDEBANKER -->
+        <div id="knowledgeSection" class="nav-section">
+          <div class="nav-header">
+            <span class="nav-title">KILDEBANKER</span>
+            <div class="nav-actions">
+              <button id="newKnowledgeBtn" class="nav-btn" title="Ny kildebank">+</button>
+            </div>
+          </div>
+          <div id="knowledgeList" class="knowledge-list"></div>
+          <div id="knowledgeInfo" class="knowledge-info"></div>
+        </div>
+
+        <!-- KILDER -->
+        <div class="nav-section">
+          <div class="nav-header">
+            <span class="nav-title">KILDER</span>
+            <label class="nav-btn upload" title="Upload">
+              + Upload
+              <input type="file" id="docUpload" multiple accept=".txt,.md,.pdf,.docx,.pptx,.png,.jpg,.jpeg,.webp" hidden />
+            </label>
+          </div>
+          <div id="docList" class="doc-list"></div>
+          <div class="file-types-hint">
+            txt · md · pdf · docx · pptx · png · jpg
+          </div>
+        </div>
+
+        <!-- SAMTALER -->
+        <div class="nav-section">
+          <div class="nav-header">
+            <span class="nav-title">SAMTALER</span>
+            <div class="nav-actions">
+              <button id="newChatBtn" class="nav-btn" title="Ny samtale">+</button>
+              <button id="clearAllBtn" class="nav-btn danger" title="Slet alle">Ryd</button>
+            </div>
+          </div>
+          <div id="chatList" class="chat-list"></div>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Chat Area -->
+    <section class="chat">
+      <!-- Topbar med mode tabs og model selector -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <span class="project-name" id="projectName">General</span>
+          <span class="topbar-separator">·</span>
+          <span class="knowledge-label" id="knowledgeLabel">ingen kilder</span>
+        </div>
+
+        <nav class="mode-tabs">
+          <button class="mode-tab" data-mode="fast" data-model="qwen3:4b">Fast</button>
+          <button class="mode-tab active" data-mode="deep" data-model="qwen3:8b">Deep</button>
+          <button class="mode-tab" data-mode="critic" data-model="deepseek-r1:8b">Critic</button>
+          <button class="mode-tab" data-mode="writer" data-model="gemma3:12b">Writer</button>
+          <button class="mode-tab" data-mode="backup" data-model="llama3.2">Backup</button>
+        </nav>
+
+        <div class="topbar-right">
+          <select id="model" class="model-select">
+            <option value="qwen3:8b">Qwen3 8B</option>
+          </select>
+        </div>
+      </header>
+
+      <!-- Chat Messages -->
+      <div class="chat-container">
+        <div id="messages" class="messages">
+          <div class="message assistant">
+            <div class="message-content">
+              Klar til at arbejde! Skriv en besked eller vælg et værktøj nedenfor.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Composer - sticky bottom med presets og input -->
+      <div class="composer">
+        <!-- Preset toolbar -->
+        <div class="preset-bar">
+          <span class="preset-label">Værktøjer:</span>
+          <button class="preset-chip" data-preset="critique">Kritiser</button>
+          <button class="preset-chip" data-preset="assumption">Antagelse</button>
+          <button class="preset-chip" data-preset="interview">Interview</button>
+          <button class="preset-chip" data-preset="report">Rapport</button>
+          <button class="preset-chip" data-preset="diamond">Double Diamond</button>
+          <button class="preset-chip" data-preset="mvp">MVP</button>
+          <button class="preset-chip" data-preset="academic">Akademisk</button>
+          <button class="preset-chip" data-preset="journey">User Journey</button>
+        </div>
+
+        <!-- Input area -->
+        <form id="chatForm" class="input-wrapper">
+          <textarea 
+            id="prompt" 
+            placeholder="Skriv en besked... (Enter for at sende, Shift+Enter for ny linje)" 
+            rows="1"
+          ></textarea>
+          <button type="submit" class="send-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+            </svg>
+          </button>
+        </form>
+        <div class="composer-meta">
+          <span id="modeIndicator">Deep Work</span> · <span id="modelIndicator">qwen3:8b</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="modal.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
